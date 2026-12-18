@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#131523">
   <meta name="robots" content="noindex,nofollow,noarchive,noimageindex,nosnippet">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c/HuFA+wVVG307oA63dCh8YLL8xRAZLWgHQxpdJoimA='; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zMhseMPMkCvUWISXckF6NE9IIErZ667MaVZi7UDvDP0='; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Наши итоги 2026</title>
   <meta property="og:title" content="Наши итоги 2026">
   <meta property="og:description" content="Один год. Один альбом. Только для нас двоих.">
@@ -569,8 +569,8 @@ body.sealed{padding:0;display:block;background:#121522}
         <label class="sr" for="secret">Пароль к альбому</label>
         <div class="password-line">
           <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
-          <input id="secret" type="password" placeholder="Введи пароль" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-describedby="hint entry-status" enterkeyhint="go" required>
-          <button type="button" id="reveal" aria-label="Показать пароль" aria-controls="secret"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></button>
+          <input id="secret" type="text" lang="ru" inputmode="text" placeholder="Введи пароль" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-describedby="hint entry-status" enterkeyhint="go" required>
+          <button type="button" id="reveal" aria-label="Скрыть пароль" aria-controls="secret"><svg class="icon" aria-hidden="true"><use href="#eye-off"/></svg></button>
         </div>
         <p id="hint"><span class="sr">Подсказка. </span>Начинается на <b>О</b>, заканчивается на <b>Мур</b></p>
         <button class="cta" type="submit" id="open-book" disabled><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>Открыть альбом</span></button>
@@ -905,6 +905,10 @@ function displayPassword(visible){
   toggle.setAttribute('aria-label',visible?'Скрыть пароль':'Показать пароль');
   toggle.querySelector('use').setAttribute('href',visible?'#eye-off':'#eye');
 }
+function resetSecret(){
+  secret.value='';
+  displayPassword(true);
+}
 toggle.addEventListener('click',()=>{
   const start=secret.selectionStart, end=secret.selectionEnd;
   displayPassword(secret.type==='password');
@@ -922,8 +926,7 @@ function lockAlbum(moveFocus=true){
   fileUrls.splice(0).forEach(url=>URL.revokeObjectURL(url));
   entry.hidden=false;
   document.body.classList.add('sealed');
-  secret.value='';
-  displayPassword(false);
+  resetSecret();
   status('');
   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
   if(moveFocus){
@@ -954,8 +957,7 @@ function unpack(data){
   inside.hidden=false;
   entry.hidden=true;
   document.body.classList.remove('sealed');
-  secret.value='';
-  displayPassword(false);
+  resetSecret();
   window.scrollTo(0,0);
   inside.querySelector('.reader').focus({preventScroll:true});
 }
@@ -1012,8 +1014,8 @@ if(!window.crypto?.subtle){
 }else openButton.disabled=false;
 addEventListener('pagehide',()=>{
   ++generation;
-  secret.value='';
   if(controller)lockAlbum(false);
+  else resetSecret();
 });
 
 })();</script>
